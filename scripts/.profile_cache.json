@@ -8,12 +8,12 @@
     "totalCount": 6,
     "nodes": [
       {
-        "name": "autopilot",
+        "name": "thumbtab",
         "description": "35 lean, plain-English AI agent skills for spending fewer tokens, fighting context rot, and shipping cleaner code across Antigravity, Claude Code, Cursor, and Codex.",
-        "url": "https://github.com/shtompa/autopilot",
+        "url": "https://github.com/shtompa/thumbtab",
         "stargazerCount": 0,
         "forkCount": 0,
-        "updatedAt": "2026-12-27T20:28:12Z",
+        "updatedAt": "2026-12-27T21:00:27Z",
         "primaryLanguage": {
           "name": "Python",
           "color": "#3572A5"
@@ -1211,7 +1211,7 @@
             {
               "date": "2026-05-26",
               "contributionCount": 1,
-              "contributionLevel": "SECOND_QUARTILE"
+              "contributionLevel": "FOURTH_QUARTILE"
             },
             {
               "date": "2026-05-27",
@@ -1348,7 +1348,7 @@
             {
               "date": "2026-06-20",
               "contributionCount": 1,
-              "contributionLevel": "SECOND_QUARTILE"
+              "contributionLevel": "FOURTH_QUARTILE"
             }
           ]
         },
@@ -2244,8 +2244,8 @@
             },
             {
               "date": "2026-11-28",
-              "contributionCount": 2,
-              "contributionLevel": "FOURTH_QUARTILE"
+              "contributionCount": 0,
+              "contributionLevel": "NONE"
             }
           ]
         },
@@ -2253,7 +2253,7 @@
           "contributionDays": [
             {
               "date": "2026-11-29",
-              "contributionCount": 45,
+              "contributionCount": 47,
               "contributionLevel": "FOURTH_QUARTILE"
             },
             {
@@ -2293,7 +2293,7 @@
             {
               "date": "2026-12-06",
               "contributionCount": 1,
-              "contributionLevel": "SECOND_QUARTILE"
+              "contributionLevel": "FOURTH_QUARTILE"
             },
             {
               "date": "2026-12-07",
@@ -2303,7 +2303,7 @@
             {
               "date": "2026-12-08",
               "contributionCount": 1,
-              "contributionLevel": "SECOND_QUARTILE"
+              "contributionLevel": "FOURTH_QUARTILE"
             },
             {
               "date": "2026-12-09",
@@ -2409,7 +2409,12 @@
           "contributionDays": [
             {
               "date": "2026-12-27",
-              "contributionCount": 31,
+              "contributionCount": 30,
+              "contributionLevel": "FOURTH_QUARTILE"
+            },
+            {
+              "date": "2026-12-28",
+              "contributionCount": 1,
               "contributionLevel": "FOURTH_QUARTILE"
             }
           ]

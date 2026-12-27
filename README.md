@@ -32,7 +32,7 @@
 
 <!-- PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/shtompa/autopilot"><img src="assets/project-autopilot.svg" width="49%" alt="autopilot" /></a>&nbsp;
+  <a href="https://github.com/shtompa/thumbtab"><img src="assets/project-thumbtab.svg" width="49%" alt="thumbtab" /></a>&nbsp;
   <a href="https://github.com/shtompa/streamkit"><img src="assets/project-streamkit.svg" width="49%" alt="streamkit" /></a>
 </p>
 <p align="center">
