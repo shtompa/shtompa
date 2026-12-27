@@ -32,11 +32,14 @@
 
 <!-- PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/shtompa/streamkit"><img src="assets/project-streamkit.svg" width="49%" alt="streamkit" /></a>&nbsp;
-  <a href="https://github.com/shtompa/chime-kit-android"><img src="assets/project-chime-kit-android.svg" width="49%" alt="chime-kit-android" /></a>
+  <a href="https://github.com/shtompa/autopilot"><img src="assets/project-autopilot.svg" width="49%" alt="autopilot" /></a>&nbsp;
+  <a href="https://github.com/shtompa/streamkit"><img src="assets/project-streamkit.svg" width="49%" alt="streamkit" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/shtompa/StyleMate"><img src="assets/project-stylemate.svg" width="49%" alt="StyleMate" /></a>&nbsp;
+  <a href="https://github.com/shtompa/chime-kit-android"><img src="assets/project-chime-kit-android.svg" width="49%" alt="chime-kit-android" /></a>&nbsp;
+  <a href="https://github.com/shtompa/StyleMate"><img src="assets/project-stylemate.svg" width="49%" alt="StyleMate" /></a>
+</p>
+<p align="center">
   <a href="https://github.com/shtompa/FireGlass"><img src="assets/project-fireglass.svg" width="49%" alt="FireGlass" /></a>
 </p>
 <!-- PROJECTS:END -->

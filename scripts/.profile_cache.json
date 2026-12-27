@@ -5,8 +5,72 @@
     "totalCount": 0
   },
   "repositories": {
-    "totalCount": 5,
+    "totalCount": 6,
     "nodes": [
+      {
+        "name": "autopilot",
+        "description": "35 lean, plain-English AI agent skills for spending fewer tokens, fighting context rot, and shipping cleaner code across Antigravity, Claude Code, Cursor, and Codex.",
+        "url": "https://github.com/shtompa/autopilot",
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "updatedAt": "2026-12-27T20:28:12Z",
+        "primaryLanguage": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "agent-skills"
+              }
+            },
+            {
+              "topic": {
+                "name": "ai-agents"
+              }
+            },
+            {
+              "topic": {
+                "name": "antigravity"
+              }
+            },
+            {
+              "topic": {
+                "name": "claude-code"
+              }
+            },
+            {
+              "topic": {
+                "name": "codex"
+              }
+            },
+            {
+              "topic": {
+                "name": "context-engineering"
+              }
+            }
+          ]
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 31960,
+              "node": {
+                "name": "Python",
+                "color": "#3572A5"
+              }
+            },
+            {
+              "size": 3176,
+              "node": {
+                "name": "Shell",
+                "color": "#89e051"
+              }
+            }
+          ]
+        }
+      },
       {
         "name": "streamkit",
         "description": "Zero-dependency streaming partial-Markdown parser and cross-platform AST spec for real-time LLM token streams across Web, React Native, KMP, Flutter, and SwiftUI.",
@@ -159,7 +223,7 @@
         "languages": {
           "edges": [
             {
-              "size": 36467,
+              "size": 38393,
               "node": {
                 "name": "Python",
                 "color": "#3572A5"
@@ -311,7 +375,7 @@
     "totalIssueContributions": 0,
     "restrictedContributionsCount": 46,
     "contributionCalendar": {
-      "totalContributions": 81,
+      "totalContributions": 82,
       "weeks": [
         {
           "contributionDays": [
@@ -2345,7 +2409,7 @@
           "contributionDays": [
             {
               "date": "2026-12-27",
-              "contributionCount": 30,
+              "contributionCount": 31,
               "contributionLevel": "FOURTH_QUARTILE"
             }
           ]
