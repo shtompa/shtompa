@@ -1,0 +1,86 @@
+<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Akhil Sharma - Freelance Mobile and Full-Stack Engineer">
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f6f8fa"/>
+      <stop offset="100%" stop-color="#eef5ff"/>
+    </linearGradient>
+    <linearGradient id="accent-bar-light" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0969da"/>
+      <stop offset="50%" stop-color="#1a7f37"/>
+      <stop offset="100%" stop-color="#0969da"/>
+    </linearGradient>
+    <radialGradient id="glow-blue-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(990 120) rotate(90) scale(180 260)">
+      <stop offset="0%" stop-color="#0969da" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0969da" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-green-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1070 210) rotate(90) scale(140 200)">
+      <stop offset="0%" stop-color="#1a7f37" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#1a7f37" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dot-grid-light" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#656d76" fill-opacity="0.18"/>
+    </pattern>
+    <clipPath id="card-clip-light">
+      <rect x="0.5" y="0.5" width="1199" height="279" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip-light)">
+    <rect width="1200" height="280" fill="url(#bg-light)"/>
+    <rect width="1200" height="280" fill="url(#dot-grid-light)"/>
+    <rect width="1200" height="280" fill="url(#glow-blue-light)"/>
+    <rect width="1200" height="280" fill="url(#glow-green-light)"/>
+
+    <!-- Top gradient bar -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#accent-bar-light)"/>
+
+    <!-- Decorative right geometric device/code motif -->
+    <g opacity="0.96">
+      <rect x="910" y="48" width="220" height="184" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+      <circle cx="932" cy="70" r="4.5" fill="#cf222e"/>
+      <circle cx="948" cy="70" r="4.5" fill="#bf8700"/>
+      <circle cx="964" cy="70" r="4.5" fill="#1a7f37"/>
+      <line x1="910" y1="86" x2="1130" y2="86" stroke="#d0d7de" stroke-width="1"/>
+      <text x="930" y="114" fill="#116329" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">const engineer = {</text>
+      <text x="944" y="138" fill="#0550ae" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">handle: "@shtompa",</text>
+      <text x="944" y="162" fill="#8250df" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">focus: "Mobile + Web",</text>
+      <text x="944" y="186" fill="#953800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">fps: 60,</text>
+      <text x="930" y="210" fill="#116329" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">};</text>
+    </g>
+
+    <!-- Status pill -->
+    <rect x="56" y="44" width="256" height="30" rx="15" fill="#dafbe1" stroke="#4ac26b" stroke-width="1"/>
+    <circle cx="75" cy="59" r="4.5" fill="#1a7f37"/>
+    <text x="88" y="64" fill="#116329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Available for Freelance Projects</text>
+
+    <!-- Headline -->
+    <text x="56" y="134" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2">Akhil Sharma</text>
+
+    <!-- Subtitle -->
+    <text x="56" y="172" fill="#57606a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="500">Mobile &amp; Full-Stack Engineer  ·  India  ·  @shtompa</text>
+
+    <!-- Tech pills -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
+      <rect x="56" y="200" width="84" height="30" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="98" y="220" text-anchor="middle" fill="#24292f">Android</text>
+
+      <rect x="150" y="200" width="74" height="30" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="187" y="220" text-anchor="middle" fill="#24292f">Kotlin</text>
+
+      <rect x="234" y="200" width="188" height="30" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="328" y="220" text-anchor="middle" fill="#24292f">Compose Multiplatform</text>
+
+      <rect x="432" y="200" width="118" height="30" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="491" y="220" text-anchor="middle" fill="#24292f">React Native</text>
+
+      <rect x="560" y="200" width="76" height="30" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="598" y="220" text-anchor="middle" fill="#24292f">Flutter</text>
+
+      <rect x="646" y="200" width="88" height="30" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="690" y="220" text-anchor="middle" fill="#0969da">Next.js</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="16" stroke="#d0d7de" stroke-width="1"/>
+</svg>
