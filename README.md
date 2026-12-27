@@ -51,7 +51,7 @@
 
 ### 🌐 3D Contribution View
 
-<img src="assets/contrib3d.svg" width="100%" alt="3D contribution view for the last year" />
+<img src="assets/contributions-3d.svg" width="100%" alt="3D contribution view for the last year" />
 
 <br/><br/>
 

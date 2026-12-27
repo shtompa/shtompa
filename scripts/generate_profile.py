@@ -10,7 +10,7 @@ Outputs:
   - assets/stack.svg
   - assets/projects.svg   (dynamic grid of all public repos excluding profile repo)
   - assets/stats.svg      (excludes profile repo from top languages)
-  - assets/contrib3d.svg
+  - assets/contributions-3d.svg
   - assets/footer.svg
   - Updates <!-- PROJECTS:START --> ... <!-- PROJECTS:END --> inside README.md
 """
@@ -795,7 +795,7 @@ def main() -> None:
         "about.svg": build_about(),
         "stack.svg": build_stack(),
         "stats.svg": build_stats(user),
-        "contrib3d.svg": build_contrib3d(user),
+        "contributions-3d.svg": build_contrib3d(user),
         "footer.svg": build_footer(),
     }
     for name, svg in outputs.items():
