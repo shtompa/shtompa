@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Akhil Sharma — Software Developer" />
+<img src="assets/header-c218b92d.svg" width="100%" alt="Akhil Sharma — Software Developer" />
 
 <br/>
 

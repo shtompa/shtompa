@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import base64
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -816,12 +817,43 @@ def build_footer() -> str:
 </svg>'''
 
 
+def write_header_svg(user: dict | None = None) -> str:
+    """Write header SVG with a content-hash filename so GitHub CDN never serves a stale avatar."""
+    svg = build_header(user)
+    digest = hashlib.sha256(svg.encode("utf-8")).hexdigest()[:8]
+    fname = f"header-{digest}.svg"
+    for old in ASSETS.glob("header*.svg"):
+        if old.name != fname:
+            old.unlink()
+            print(f"removed stale {old.relative_to(ROOT)}")
+    path = ASSETS / fname
+    path.write_text(svg, encoding="utf-8")
+    print(f"wrote {path.relative_to(ROOT)} ({len(svg):,} bytes)")
+    return fname
+
+
+def update_readme_header(fname: str) -> None:
+    if not README.exists():
+        return
+    content = README.read_text(encoding="utf-8")
+    updated = re.sub(
+        r'src="assets/header(?:-[0-9a-f]+)?\.svg"',
+        f'src="assets/{fname}"',
+        content,
+    )
+    if updated != content:
+        README.write_text(updated, encoding="utf-8")
+        print(f"updated README.md header -> assets/{fname}")
+
+
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     user = fetch_github_data(USERNAME, TOKEN)
 
+    header_fname = write_header_svg(user)
+    update_readme_header(header_fname)
+
     outputs = {
-        "header.svg": build_header(user),
         "about.svg": build_about(),
         "stack.svg": build_stack(),
         "stats.svg": build_stats(user),
