@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Generate bespoke animated dark glassmorphic SVGs for github.com/shtompa.
 
-Zero external dependencies — uses only Python 3 stdlib and the GitHub API.
+Fully dynamic — fetches live stats, 365-day contributions, and ALL public
+non-fork repositories via the GitHub GraphQL API (zero external dependencies).
+
 Outputs:
   - assets/header.svg
   - assets/about.svg
   - assets/stack.svg
-  - assets/stats.svg
+  - assets/projects.svg   (dynamic grid of all public repos excluding profile repo)
+  - assets/stats.svg      (excludes profile repo from top languages)
   - assets/contrib3d.svg
   - assets/footer.svg
+  - Updates <!-- PROJECTS:START --> ... <!-- PROJECTS:END --> inside README.md
 """
 
 from __future__ import annotations
@@ -18,13 +22,17 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import sys
+import textwrap
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+README = ROOT / "README.md"
 CACHE_PATH = ROOT / "scripts" / ".profile_cache.json"
 
 USERNAME = sys.argv[1] if len(sys.argv) > 1 else "shtompa"
@@ -33,7 +41,6 @@ TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 
 # Color palette: Obsidian + Cyan / Indigo / Violet / Emerald
 BG = "#070b14"
-CARD_BG = "#0f172a"
 CYAN = "#38bdf8"
 INDIGO = "#818cf8"
 VIOLET = "#c084fc"
@@ -47,17 +54,33 @@ def esc(val: object) -> str:
 
 
 def fetch_github_data(username: str, token: str) -> dict:
-    """Fetch real profile stats & 365-day contribution calendar via GitHub API."""
+    """Fetch real profile stats, public repos & 365-day calendar via GitHub API."""
     query = """
     query($login: String!) {
       user(login: $login) {
         name
         followers { totalCount }
-        repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
+        repositories(
+          ownerAffiliations: OWNER,
+          isFork: false,
+          privacy: PUBLIC,
+          first: 100,
+          orderBy: {field: UPDATED_AT, direction: DESC}
+        ) {
           totalCount
           nodes {
+            name
+            description
+            url
             stargazerCount
+            forkCount
+            updatedAt
             primaryLanguage { name color }
+            repositoryTopics(first: 6) {
+              nodes {
+                topic { name }
+              }
+            }
             languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
               edges {
                 size
@@ -111,11 +134,10 @@ def fetch_github_data(username: str, token: str) -> dict:
         print("[info] Using cached profile data.", file=sys.stderr)
         return json.loads(CACHE_PATH.read_text(encoding="utf-8"))
 
-    # Minimal public fallback if running completely unauthenticated with no cache
     return {
         "name": DISPLAY_NAME,
         "followers": {"totalCount": 0},
-        "repositories": {"totalCount": 2, "nodes": []},
+        "repositories": {"totalCount": 0, "nodes": []},
         "contributionsCollection": {
             "totalCommitContributions": 0,
             "totalPullRequestContributions": 0,
@@ -126,8 +148,13 @@ def fetch_github_data(username: str, token: str) -> dict:
     }
 
 
+def showcase_repos(user: dict) -> list[dict]:
+    """Return all public non-fork repos except the profile README repo itself."""
+    repos = user.get("repositories", {}).get("nodes", [])
+    return [r for r in repos if r.get("name", "").lower() != USERNAME.lower()]
+
+
 def compute_streaks(weeks: list[dict]) -> tuple[int, int]:
-    """Return (current_streak, longest_streak) from contributionCalendar weeks."""
     days = []
     for week in weeks:
         for d in week.get("contributionDays", []):
@@ -145,7 +172,6 @@ def compute_streaks(weeks: list[dict]) -> tuple[int, int]:
             running = 0
 
     current = 0
-    # Allow today to be 0 without breaking an active streak from yesterday
     idx = len(days) - 1
     if idx >= 0 and days[idx][1] == 0:
         idx -= 1
@@ -157,10 +183,10 @@ def compute_streaks(weeks: list[dict]) -> tuple[int, int]:
 
 
 def compute_languages(user: dict) -> list[tuple[str, float, str]]:
-    """Return top public languages sorted by percentage."""
+    """Return top public languages excluding the profile README repo."""
     totals: dict[str, int] = {}
     colors: dict[str, str] = {}
-    for repo in user.get("repositories", {}).get("nodes", []):
+    for repo in showcase_repos(user):
         for edge in repo.get("languages", {}).get("edges", []):
             name = edge["node"]["name"]
             size = edge["size"]
@@ -171,9 +197,9 @@ def compute_languages(user: dict) -> list[tuple[str, float, str]]:
     grand = sum(totals.values())
     if grand == 0:
         return [
-            ("TypeScript", 42.0, "#3178c6"),
-            ("Java", 34.0, "#b07219"),
-            ("Kotlin", 14.0, "#a97bff"),
+            ("TypeScript", 40.0, "#3178c6"),
+            ("Kotlin", 30.0, "#a97bff"),
+            ("Java", 20.0, "#b07219"),
             ("CSS", 10.0, "#563d7c"),
         ]
 
@@ -187,7 +213,7 @@ def avatar_data_uri() -> str:
         if path.exists():
             b64 = base64.b64encode(path.read_bytes()).decode("ascii")
             return f"data:{mime};base64,{b64}"
-    return f"https://avatars.githubusercontent.com/u/32323419?v=4&amp;s=256"
+    return "https://avatars.githubusercontent.com/u/32323419?v=4&amp;s=256"
 
 
 def build_header() -> str:
@@ -279,7 +305,6 @@ def build_header() -> str:
   <rect width="1000" height="330" fill="url(#grid)"/>
   <rect width="1000" height="330" fill="{BG}" opacity="0.28"/>
 
-  <!-- Avatar + animated rings -->
   <circle cx="155" cy="165" r="100" fill="none" stroke="url(#ring)" stroke-width="4"/>
   <circle cx="155" cy="165" r="110" fill="none" stroke="url(#ring)" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="4 10">
     <animateTransform attributeName="transform" type="rotate" from="0 155 165" to="360 155 165" dur="28s" repeatCount="indefinite"/>
@@ -287,7 +312,6 @@ def build_header() -> str:
   <circle cx="155" cy="165" r="93" fill="#0f172a"/>
   <image href="{av}" x="63" y="73" width="184" height="184" clip-path="url(#avClip)" preserveAspectRatio="xMidYMid slice"/>
 
-  <!-- Hero typography -->
   <text x="605" y="102" text-anchor="middle" fill="#cbd5e1" fill-opacity="0.82" font-size="14" font-weight="600" letter-spacing="8" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">HI, I&#39;M</text>
   <text x="605" y="172" text-anchor="middle" font-size="68" font-weight="800" fill="url(#nameGrad)" letter-spacing="-1.2" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{DISPLAY_NAME}</text>
   <rect x="475" y="186" width="260" height="4" rx="2" fill="url(#borderGrad)"/>
@@ -402,6 +426,134 @@ def build_stack() -> str:
 </svg>'''
 
 
+def build_projects_svg(user: dict) -> str:
+    """Render a dynamic 2-column dark glassmorphic grid of ALL public repos."""
+    repos = showcase_repos(user)
+    accents = [CYAN, VIOLET, EMERALD, INDIGO]
+
+    cols = 2
+    card_w = 454
+    card_h = 148
+    gap_x = 18
+    gap_y = 18
+    rows = max(1, (len(repos) + cols - 1) // cols)
+    total_h = 62 + rows * card_h + (rows - 1) * gap_y + 28
+
+    cards = []
+    for idx, repo in enumerate(repos):
+        r_idx = idx // cols
+        c_idx = idx % cols
+        # If odd count and last card, stretch full width for symmetry
+        is_solo_last = (len(repos) % 2 == 1 and idx == len(repos) - 1)
+        w = (card_w * 2 + gap_x) if is_solo_last else card_w
+        x = 37 + (0 if is_solo_last else c_idx * (card_w + gap_x))
+        y = 58 + r_idx * (card_h + gap_y)
+        accent = accents[idx % len(accents)]
+
+        name = repo.get("name", "")
+        lang = (repo.get("primaryLanguage") or {}).get("name") or "Code"
+        lang_color = (repo.get("primaryLanguage") or {}).get("color") or accent
+        desc_raw = (repo.get("description") or "Open-source project by @shtompa.").strip()
+        wrap_width = 112 if is_solo_last else 58
+        lines = textwrap.wrap(desc_raw, width=wrap_width)[:2]
+        if len(textwrap.wrap(desc_raw, width=wrap_width)) > 2:
+            lines[-1] = lines[-1].rstrip("., ") + "…"
+        stars = repo.get("stargazerCount", 0)
+        forks = repo.get("forkCount", 0)
+        updated = (repo.get("updatedAt") or "")[:10]
+
+        desc_els = "".join(
+            f'<text x="{x+22}" y="{y+70+li*20}" fill="{MUTED}" font-size="13" '
+            f'font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(line)}</text>'
+            for li, line in enumerate(lines)
+        )
+
+        topics = [n["topic"]["name"] for n in (repo.get("repositoryTopics") or {}).get("nodes", [])][:3]
+        tx = x + 22
+        topic_els = []
+        for t in topics:
+            tw = max(46, len(t) * 6.8 + 16)
+            topic_els.append(
+                f'<rect x="{tx:.1f}" y="{y+108}" width="{tw:.1f}" height="22" rx="6" '
+                f'fill="{accent}" fill-opacity="0.12" stroke="{accent}" stroke-opacity="0.4" stroke-width="1"/>'
+                f'<text x="{tx+tw/2:.1f}" y="{y+123}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" '
+                f'font-weight="600" font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(t)}</text>'
+            )
+            tx += tw + 6
+
+        cards.append(f'''
+  <rect x="{x}" y="{y}" width="{w}" height="{card_h}" rx="16" fill="#0f172a" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.36" stroke-width="1.2"/>
+  <rect x="{x+22}" y="{y}" width="64" height="3" rx="1.5" fill="{accent}"/>
+  <text x="{x+22}" y="{y+36}" fill="{TEXT}" font-size="20" font-weight="800" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{esc(name)}</text>
+  <circle cx="{x+w-108}" cy="{y+30}" r="5" fill="{lang_color}"/>
+  <text x="{x+w-97}" y="{y+34}" fill="#e2e8f0" font-size="12" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{esc(lang)}</text>
+  {desc_els}
+  {"".join(topic_els)}
+  <text x="{x+w-22}" y="{y+123}" text-anchor="end" fill="{MUTED}" font-size="11.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">★ {stars}  ·  ⑂ {forks}  ·  {updated}</text>''')
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {total_h}" width="1000" height="{total_h}" role="img" aria-label="Dynamic Public Projects Showcase">
+<defs>
+  <linearGradient id="prBorder" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="{CYAN}" stop-opacity="0.58"/>
+    <stop offset="0.5" stop-color="{INDIGO}" stop-opacity="0.45"/>
+    <stop offset="1" stop-color="{EMERALD}" stop-opacity="0.58"/>
+  </linearGradient>
+  <clipPath id="prClip"><rect width="1000" height="{total_h}" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#prClip)">
+  <rect width="1000" height="{total_h}" fill="{BG}"/>
+  <text x="38" y="36" fill="{CYAN}" font-size="12" font-weight="700" letter-spacing="2.4" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">OPEN-SOURCE PROJECTS</text>
+  <text x="962" y="36" text-anchor="end" fill="{MUTED}" font-size="12" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{len(repos)} public repositories · auto-synced</text>
+  {"".join(cards)}
+</g>
+<rect x="1" y="1" width="998" height="{total_h-2}" rx="21" fill="none" stroke="url(#prBorder)" stroke-width="1.5"/>
+</svg>'''
+
+
+def build_projects_markdown(user: dict) -> str:
+    """Build clickable 2-column HTML table for README.md from live public repos."""
+    repos = showcase_repos(user)
+    rows_html = []
+    for i in range(0, len(repos), 2):
+        pair = repos[i : i + 2]
+        cells = []
+        for repo in pair:
+            name = esc(repo.get("name", ""))
+            url = esc(repo.get("url", ""))
+            lang = (repo.get("primaryLanguage") or {}).get("name") or "Code"
+            lang_enc = urllib.parse.quote(lang)
+            desc = esc((repo.get("description") or "Open-source project.").strip())
+            stars = repo.get("stargazerCount", 0)
+            colspan = ' colspan="2"' if len(pair) == 1 else ''
+            width = ' width="100%"' if len(pair) == 1 else ' width="50%"'
+            cells.append(
+                f'    <td{width}{colspan} valign="top">\n'
+                f'      <h3><a href="{url}">{name}</a></h3>\n'
+                f'      <p>{desc}</p>\n'
+                f'      <p>\n'
+                f'        <img src="https://img.shields.io/badge/{lang_enc}-0f172a?style=flat-square&labelColor=1e293b" alt="{esc(lang)}" />\n'
+                f'        <img src="https://img.shields.io/badge/Stars-{stars}-38bdf8?style=flat-square&labelColor=1e293b" alt="{stars} stars" />\n'
+                f'      </p>\n'
+                f'      <a href="{url}"><strong>View Repository →</strong></a>\n'
+                f'    </td>'
+            )
+        rows_html.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
+    return "<table>\n" + "\n".join(rows_html) + "\n</table>"
+
+
+def update_readme_projects(user: dict) -> None:
+    if not README.exists():
+        return
+    content = README.read_text(encoding="utf-8")
+    pattern = re.compile(r"<!-- PROJECTS:START -->.*?<!-- PROJECTS:END -->", re.DOTALL)
+    replacement = "<!-- PROJECTS:START -->\n" + build_projects_markdown(user) + "\n<!-- PROJECTS:END -->"
+    if pattern.search(content):
+        updated = pattern.sub(replacement, content)
+        if updated != content:
+            README.write_text(updated, encoding="utf-8")
+            print("updated README.md projects section")
+
+
 def build_stats(user: dict) -> str:
     cc = user.get("contributionsCollection", {})
     cal = cc.get("contributionCalendar", {})
@@ -433,7 +585,6 @@ def build_stats(user: dict) -> str:
   <text x="{x+18}" y="126" fill="{TEXT}" font-size="36" font-weight="800" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{val}</text>
   <text x="{x+18}" y="149" fill="{MUTED}" font-size="12" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{sub}</text>''')
 
-    # Stacked language progress bar
     bar_x, bar_y, bar_w, bar_h = 40, 212, 920, 14
     seg_els = []
     cur = bar_x
@@ -452,7 +603,7 @@ def build_stats(user: dict) -> str:
         )
         lx += 165
 
-    updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 282" width="1000" height="282" role="img" aria-label="Live GitHub Stats for {USERNAME}">
 <defs>
@@ -469,7 +620,7 @@ def build_stats(user: dict) -> str:
   <text x="40" y="36" fill="{CYAN}" font-size="12" font-weight="700" letter-spacing="2.4" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">LIVE GITHUB STATS</text>
   <text x="960" y="36" text-anchor="end" fill="{MUTED}" font-size="11.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">@{USERNAME} · updated {updated}</text>
   {"".join(kpi_els)}
-  <text x="40" y="198" fill="{MUTED}" font-size="11.5" font-weight="700" letter-spacing="1.6" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">TOP LANGUAGES (PUBLIC REPOS)</text>
+  <text x="40" y="198" fill="{MUTED}" font-size="11.5" font-weight="700" letter-spacing="1.6" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">TOP LANGUAGES (PUBLIC PROJECTS)</text>
   <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7" fill="#1e293b"/>
   <g clip-path="url(#barClip)">{"".join(seg_els)}</g>
   {"".join(legend_els)}
@@ -492,7 +643,6 @@ def build_contrib3d(user: dict) -> str:
     weeks = cal.get("weeks", [])
     total = cal.get("totalContributions", 0)
 
-    # Pad/trim to 52 weeks if empty
     if not weeks:
         weeks = [{"contributionDays": [{"contributionCount": 0, "contributionLevel": "NONE"} for _ in range(7)]} for _ in range(52)]
     weeks = weeks[-52:]
@@ -510,7 +660,6 @@ def build_contrib3d(user: dict) -> str:
         default=1,
     ) or 1
 
-    # Isometric projection parameters
     dx, dy = 8.4, 4.2
     ox, oy = 500 - 22.5 * dx, 148
     bars = []
@@ -530,7 +679,6 @@ def build_contrib3d(user: dict) -> str:
             cx = ox + (wi - di) * dx + 260
             cy = oy + (wi + di) * dy - 75
 
-            # Diamond top corners
             t0 = (cx, cy - h)
             t1 = (cx + dx * 0.88, cy + dy * 0.88 - h)
             t2 = (cx, cy + dy * 1.76 - h)
@@ -604,6 +752,7 @@ def main() -> None:
         "header.svg": build_header(),
         "about.svg": build_about(),
         "stack.svg": build_stack(),
+        "projects.svg": build_projects_svg(user),
         "stats.svg": build_stats(user),
         "contrib3d.svg": build_contrib3d(user),
         "footer.svg": build_footer(),
@@ -612,6 +761,8 @@ def main() -> None:
         path = ASSETS / name
         path.write_text(svg, encoding="utf-8")
         print(f"wrote {path.relative_to(ROOT)} ({len(svg):,} bytes)")
+
+    update_readme_projects(user)
 
 
 if __name__ == "__main__":

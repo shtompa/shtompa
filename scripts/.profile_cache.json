@@ -4,38 +4,192 @@
     "totalCount": 0
   },
   "repositories": {
-    "totalCount": 3,
+    "totalCount": 5,
     "nodes": [
       {
+        "name": "streamkit",
+        "description": "Zero-dependency streaming partial-Markdown parser and cross-platform AST spec for real-time LLM token streams across Web, React Native, KMP, Flutter, and SwiftUI.",
+        "url": "https://github.com/shtompa/streamkit",
         "stargazerCount": 0,
+        "forkCount": 0,
+        "updatedAt": "2026-12-27T13:30:32Z",
         "primaryLanguage": {
-          "name": "Java",
-          "color": "#b07219"
+          "name": "TypeScript",
+          "color": "#3178c6"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "ast"
+              }
+            },
+            {
+              "topic": {
+                "name": "flutter"
+              }
+            },
+            {
+              "topic": {
+                "name": "kotlin-multiplatform"
+              }
+            },
+            {
+              "topic": {
+                "name": "llm"
+              }
+            },
+            {
+              "topic": {
+                "name": "markdown"
+              }
+            },
+            {
+              "topic": {
+                "name": "parser"
+              }
+            }
+          ]
         },
         "languages": {
           "edges": [
             {
-              "size": 108949,
+              "size": 32296,
               "node": {
-                "name": "Java",
-                "color": "#b07219"
-              }
-            },
-            {
-              "size": 7854,
-              "node": {
-                "name": "Shell",
-                "color": "#89e051"
+                "name": "TypeScript",
+                "color": "#3178c6"
               }
             }
           ]
         }
       },
       {
+        "name": "chime-kit-android",
+        "description": "Modular, production-ready Android library wrapping Amazon Chime SDK 0.25.4 with foreground service, permissions, audio routing, and optional drop-in UI.",
+        "url": "https://github.com/shtompa/chime-kit-android",
         "stargazerCount": 0,
+        "forkCount": 0,
+        "updatedAt": "2026-12-27T13:30:31Z",
+        "primaryLanguage": {
+          "name": "Kotlin",
+          "color": "#A97BFF"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "amazon-chime-sdk"
+              }
+            },
+            {
+              "topic": {
+                "name": "android"
+              }
+            },
+            {
+              "topic": {
+                "name": "android-library"
+              }
+            },
+            {
+              "topic": {
+                "name": "kotlin"
+              }
+            },
+            {
+              "topic": {
+                "name": "video-calling"
+              }
+            },
+            {
+              "topic": {
+                "name": "viewbinding"
+              }
+            }
+          ]
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 112197,
+              "node": {
+                "name": "Kotlin",
+                "color": "#A97BFF"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "shtompa",
+        "description": "GitHub profile README for Akhil Sharma (@shtompa) \u2014 Software Developer",
+        "url": "https://github.com/shtompa/shtompa",
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "updatedAt": "2026-12-27T12:53:13Z",
+        "primaryLanguage": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "repositoryTopics": {
+          "nodes": []
+        },
+        "languages": {
+          "edges": [
+            {
+              "size": 28178,
+              "node": {
+                "name": "Python",
+                "color": "#3572A5"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "StyleMate",
+        "description": "Fashion discovery and personal styling platform built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4.",
+        "url": "https://github.com/shtompa/StyleMate",
+        "stargazerCount": 0,
+        "forkCount": 0,
+        "updatedAt": "2026-12-27T12:49:10Z",
         "primaryLanguage": {
           "name": "TypeScript",
           "color": "#3178c6"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "fashion"
+              }
+            },
+            {
+              "topic": {
+                "name": "nextjs"
+              }
+            },
+            {
+              "topic": {
+                "name": "playwright"
+              }
+            },
+            {
+              "topic": {
+                "name": "react"
+              }
+            },
+            {
+              "topic": {
+                "name": "styling"
+              }
+            },
+            {
+              "topic": {
+                "name": "tailwindcss"
+              }
+            }
+          ]
         },
         "languages": {
           "edges": [
@@ -64,18 +218,64 @@
         }
       },
       {
+        "name": "FireGlass",
+        "description": "An ultra-fast, glassmorphic, Apple TV-inspired custom launcher for Amazon Fire TV Stick. Ad-free, locked 60 FPS, and engineered for low-RAM legacy hardware.",
+        "url": "https://github.com/shtompa/FireGlass",
         "stargazerCount": 0,
+        "forkCount": 0,
+        "updatedAt": "2026-11-28T20:57:59Z",
         "primaryLanguage": {
-          "name": "Python",
-          "color": "#3572A5"
+          "name": "Java",
+          "color": "#b07219"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "60fps-patch"
+              }
+            },
+            {
+              "topic": {
+                "name": "ad-free"
+              }
+            },
+            {
+              "topic": {
+                "name": "android"
+              }
+            },
+            {
+              "topic": {
+                "name": "android-tv"
+              }
+            },
+            {
+              "topic": {
+                "name": "custom-launcher"
+              }
+            },
+            {
+              "topic": {
+                "name": "fire-tv-stick"
+              }
+            }
+          ]
         },
         "languages": {
           "edges": [
             {
-              "size": 28178,
+              "size": 108949,
               "node": {
-                "name": "Python",
-                "color": "#3572A5"
+                "name": "Java",
+                "color": "#b07219"
+              }
+            },
+            {
+              "size": 7854,
+              "node": {
+                "name": "Shell",
+                "color": "#89e051"
               }
             }
           ]
@@ -84,12 +284,12 @@
     ]
   },
   "contributionsCollection": {
-    "totalCommitContributions": 5,
+    "totalCommitContributions": 7,
     "totalPullRequestContributions": 0,
     "totalIssueContributions": 0,
     "restrictedContributionsCount": 46,
     "contributionCalendar": {
-      "totalContributions": 54,
+      "totalContributions": 58,
       "weeks": [
         {
           "contributionDays": [
@@ -925,7 +1125,7 @@
             {
               "date": "2026-05-26",
               "contributionCount": 1,
-              "contributionLevel": "SECOND_QUARTILE"
+              "contributionLevel": "FIRST_QUARTILE"
             },
             {
               "date": "2026-05-27",
@@ -1062,7 +1262,7 @@
             {
               "date": "2026-06-20",
               "contributionCount": 1,
-              "contributionLevel": "SECOND_QUARTILE"
+              "contributionLevel": "FIRST_QUARTILE"
             }
           ]
         },
@@ -2007,7 +2207,7 @@
             {
               "date": "2026-12-06",
               "contributionCount": 1,
-              "contributionLevel": "SECOND_QUARTILE"
+              "contributionLevel": "FIRST_QUARTILE"
             },
             {
               "date": "2026-12-07",
@@ -2017,7 +2217,7 @@
             {
               "date": "2026-12-08",
               "contributionCount": 1,
-              "contributionLevel": "SECOND_QUARTILE"
+              "contributionLevel": "FIRST_QUARTILE"
             },
             {
               "date": "2026-12-09",
@@ -2123,7 +2323,7 @@
           "contributionDays": [
             {
               "date": "2026-12-27",
-              "contributionCount": 3,
+              "contributionCount": 7,
               "contributionLevel": "FOURTH_QUARTILE"
             }
           ]

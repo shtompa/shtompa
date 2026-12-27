@@ -28,42 +28,56 @@
 
 <br/><br/>
 
-### 🚀 Featured Projects
+### 🚀 Open-Source Projects
 
+<img src="assets/projects.svg" width="100%" alt="Auto-synced public GitHub repositories" />
+
+<br/>
+
+<!-- PROJECTS:START -->
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/shtompa/FireGlass">🔥 FireGlass</a></h3>
-      <p>Ultra-fast, glassmorphic, Apple TV-inspired custom launcher engineered for legacy Amazon Fire TV Stick hardware.</p>
+      <h3><a href="https://github.com/shtompa/streamkit">streamkit</a></h3>
+      <p>Zero-dependency streaming partial-Markdown parser and cross-platform AST spec for real-time LLM token streams across Web, React Native, KMP, Flutter, and SwiftUI.</p>
       <p>
-        <img src="https://img.shields.io/badge/RAM-~54%20MB%20(-55%25)-34d399?style=flat-square" alt="54 MB RAM" />
-        <img src="https://img.shields.io/badge/Display-60%20FPS-38bdf8?style=flat-square" alt="60 FPS" />
-        <img src="https://img.shields.io/badge/APK-950%20KB-818cf8?style=flat-square" alt="950 KB APK" />
+        <img src="https://img.shields.io/badge/TypeScript-0f172a?style=flat-square&labelColor=1e293b" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/Stars-0-38bdf8?style=flat-square&labelColor=1e293b" alt="0 stars" />
       </p>
-      <ul>
-        <li>Zero background databases or telemetry</li>
-        <li>43% smaller view hierarchy than stock launcher</li>
-        <li>Native Android Java + hardware canvas clipping</li>
-      </ul>
-      <a href="https://github.com/shtompa/FireGlass"><strong>View Repository →</strong></a>
+      <a href="https://github.com/shtompa/streamkit"><strong>View Repository →</strong></a>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/shtompa/StyleMate">✨ StyleMate</a></h3>
-      <p>Fashion discovery and personal styling platform with curated outfit formulas, product breakdowns, and a 5-step Style Quiz.</p>
+      <h3><a href="https://github.com/shtompa/chime-kit-android">chime-kit-android</a></h3>
+      <p>Modular, production-ready Android library wrapping Amazon Chime SDK 0.25.4 with foreground service, permissions, audio routing, and optional drop-in UI.</p>
       <p>
-        <img src="https://img.shields.io/badge/Next.js-16-0f172a?style=flat-square&logo=nextdotjs" alt="Next.js 16" />
-        <img src="https://img.shields.io/badge/React-19-38bdf8?style=flat-square&logo=react&logoColor=white" alt="React 19" />
-        <img src="https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/Kotlin-0f172a?style=flat-square&labelColor=1e293b" alt="Kotlin" />
+        <img src="https://img.shields.io/badge/Stars-0-38bdf8?style=flat-square&labelColor=1e293b" alt="0 stars" />
       </p>
-      <ul>
-        <li>Tailwind CSS v4 design tokens &amp; Lucide icons</li>
-        <li>TanStack Query v5, Zustand v5, React Hook Form + Zod</li>
-        <li>Vitest, MSW v3, Playwright &amp; automated a11y checks</li>
-      </ul>
+      <a href="https://github.com/shtompa/chime-kit-android"><strong>View Repository →</strong></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/shtompa/StyleMate">StyleMate</a></h3>
+      <p>Fashion discovery and personal styling platform built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4.</p>
+      <p>
+        <img src="https://img.shields.io/badge/TypeScript-0f172a?style=flat-square&labelColor=1e293b" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/Stars-0-38bdf8?style=flat-square&labelColor=1e293b" alt="0 stars" />
+      </p>
       <a href="https://github.com/shtompa/StyleMate"><strong>View Repository →</strong></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/shtompa/FireGlass">FireGlass</a></h3>
+      <p>An ultra-fast, glassmorphic, Apple TV-inspired custom launcher for Amazon Fire TV Stick. Ad-free, locked 60 FPS, and engineered for low-RAM legacy hardware.</p>
+      <p>
+        <img src="https://img.shields.io/badge/Java-0f172a?style=flat-square&labelColor=1e293b" alt="Java" />
+        <img src="https://img.shields.io/badge/Stars-0-38bdf8?style=flat-square&labelColor=1e293b" alt="0 stars" />
+      </p>
+      <a href="https://github.com/shtompa/FireGlass"><strong>View Repository →</strong></a>
     </td>
   </tr>
 </table>
+<!-- PROJECTS:END -->
 
 <br/>
 
