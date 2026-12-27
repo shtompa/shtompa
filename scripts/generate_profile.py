@@ -203,7 +203,7 @@ def compute_languages(user: dict) -> list[tuple[str, float, str]]:
             ("CSS", 10.0, "#563d7c"),
         ]
 
-    ordered = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    ordered = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)[:6]
     return [(name, round(size * 100.0 / grand, 1), colors[name]) for name, size in ordered]
 
 
@@ -510,6 +510,12 @@ def build_projects_svg(user: dict) -> str:
 </svg>'''
 
 
+def badge_color(hex_color: str | None) -> str:
+    """Return a clean 6-char hex without '#' for shields.io."""
+    c = (hex_color or CYAN).lstrip("#")
+    return c if len(c) == 6 else "38bdf8"
+
+
 def build_projects_markdown(user: dict) -> str:
     """Build clickable 2-column HTML table for README.md from live public repos."""
     repos = showcase_repos(user)
@@ -520,18 +526,34 @@ def build_projects_markdown(user: dict) -> str:
         for repo in pair:
             name = esc(repo.get("name", ""))
             url = esc(repo.get("url", ""))
-            lang = (repo.get("primaryLanguage") or {}).get("name") or "Code"
-            lang_enc = urllib.parse.quote(lang)
+            lang_edges = (repo.get("languages") or {}).get("edges", [])
+            if lang_edges:
+                lang_badges = []
+                for edge in lang_edges[:4]:
+                    lname = edge["node"]["name"]
+                    lcolor = badge_color(edge["node"].get("color"))
+                    lenc = urllib.parse.quote(lname.replace("-", "--"))
+                    lang_badges.append(
+                        f'        <img src="https://img.shields.io/badge/{lenc}-{lcolor}?style=flat-square" alt="{esc(lname)}" />'
+                    )
+            else:
+                lname = (repo.get("primaryLanguage") or {}).get("name") or "Code"
+                lcolor = badge_color((repo.get("primaryLanguage") or {}).get("color"))
+                lenc = urllib.parse.quote(lname.replace("-", "--"))
+                lang_badges = [
+                    f'        <img src="https://img.shields.io/badge/{lenc}-{lcolor}?style=flat-square" alt="{esc(lname)}" />'
+                ]
             desc = esc((repo.get("description") or "Open-source project.").strip())
             stars = repo.get("stargazerCount", 0)
             colspan = ' colspan="2"' if len(pair) == 1 else ''
             width = ' width="100%"' if len(pair) == 1 else ' width="50%"'
+            badges_str = "\n".join(lang_badges)
             cells.append(
                 f'    <td{width}{colspan} valign="top">\n'
                 f'      <h3><a href="{url}">{name}</a></h3>\n'
                 f'      <p>{desc}</p>\n'
                 f'      <p>\n'
-                f'        <img src="https://img.shields.io/badge/{lang_enc}-0f172a?style=flat-square&labelColor=1e293b" alt="{esc(lang)}" />\n'
+                f'{badges_str}\n'
                 f'        <img src="https://img.shields.io/badge/Stars-{stars}-38bdf8?style=flat-square&labelColor=1e293b" alt="{stars} stars" />\n'
                 f'      </p>\n'
                 f'      <a href="{url}"><strong>View Repository →</strong></a>\n'
@@ -595,13 +617,14 @@ def build_stats(user: dict) -> str:
 
     legend_els = []
     lx = 40
+    step = max(120, min(165, 920 // max(1, len(langs))))
     for name, pct, color in langs:
         legend_els.append(
             f'<circle cx="{lx+5}" cy="248" r="5" fill="{color}"/>'
-            f'<text x="{lx+16}" y="252" fill="{TEXT}" font-size="12.5" font-weight="600" font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(name)}</text>'
-            f'<text x="{lx+20+len(name)*7.4:.1f}" y="252" fill="{MUTED}" font-size="12" font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{pct:.1f}%</text>'
+            f'<text x="{lx+16}" y="252" fill="{TEXT}" font-size="12" font-weight="600" font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(name)}</text>'
+            f'<text x="{lx+20+len(name)*7.0:.1f}" y="252" fill="{MUTED}" font-size="11.5" font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{pct:.1f}%</text>'
         )
-        lx += 165
+        lx += step
 
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 

@@ -41,7 +41,10 @@
       <h3><a href="https://github.com/shtompa/streamkit">streamkit</a></h3>
       <p>Zero-dependency streaming partial-Markdown parser and cross-platform AST spec for real-time LLM token streams across Web, React Native, KMP, Flutter, and SwiftUI.</p>
       <p>
-        <img src="https://img.shields.io/badge/TypeScript-0f172a?style=flat-square&labelColor=1e293b" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/TypeScript-3178c6?style=flat-square" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/Swift-F05138?style=flat-square" alt="Swift" />
+        <img src="https://img.shields.io/badge/Kotlin-A97BFF?style=flat-square" alt="Kotlin" />
+        <img src="https://img.shields.io/badge/Dart-00B4AB?style=flat-square" alt="Dart" />
         <img src="https://img.shields.io/badge/Stars-0-38bdf8?style=flat-square&labelColor=1e293b" alt="0 stars" />
       </p>
       <a href="https://github.com/shtompa/streamkit"><strong>View Repository →</strong></a>
@@ -50,7 +53,7 @@
       <h3><a href="https://github.com/shtompa/chime-kit-android">chime-kit-android</a></h3>
       <p>Modular, production-ready Android library wrapping Amazon Chime SDK 0.25.4 with foreground service, permissions, audio routing, and optional drop-in UI.</p>
       <p>
-        <img src="https://img.shields.io/badge/Kotlin-0f172a?style=flat-square&labelColor=1e293b" alt="Kotlin" />
+        <img src="https://img.shields.io/badge/Kotlin-A97BFF?style=flat-square" alt="Kotlin" />
         <img src="https://img.shields.io/badge/Stars-0-38bdf8?style=flat-square&labelColor=1e293b" alt="0 stars" />
       </p>
       <a href="https://github.com/shtompa/chime-kit-android"><strong>View Repository →</strong></a>
@@ -61,7 +64,9 @@
       <h3><a href="https://github.com/shtompa/StyleMate">StyleMate</a></h3>
       <p>Fashion discovery and personal styling platform built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4.</p>
       <p>
-        <img src="https://img.shields.io/badge/TypeScript-0f172a?style=flat-square&labelColor=1e293b" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/TypeScript-3178c6?style=flat-square" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/JavaScript-f1e05a?style=flat-square" alt="JavaScript" />
+        <img src="https://img.shields.io/badge/CSS-663399?style=flat-square" alt="CSS" />
         <img src="https://img.shields.io/badge/Stars-0-38bdf8?style=flat-square&labelColor=1e293b" alt="0 stars" />
       </p>
       <a href="https://github.com/shtompa/StyleMate"><strong>View Repository →</strong></a>
@@ -70,7 +75,8 @@
       <h3><a href="https://github.com/shtompa/FireGlass">FireGlass</a></h3>
       <p>An ultra-fast, glassmorphic, Apple TV-inspired custom launcher for Amazon Fire TV Stick. Ad-free, locked 60 FPS, and engineered for low-RAM legacy hardware.</p>
       <p>
-        <img src="https://img.shields.io/badge/Java-0f172a?style=flat-square&labelColor=1e293b" alt="Java" />
+        <img src="https://img.shields.io/badge/Java-b07219?style=flat-square" alt="Java" />
+        <img src="https://img.shields.io/badge/Shell-89e051?style=flat-square" alt="Shell" />
         <img src="https://img.shields.io/badge/Stars-0-38bdf8?style=flat-square&labelColor=1e293b" alt="0 stars" />
       </p>
       <a href="https://github.com/shtompa/FireGlass"><strong>View Repository →</strong></a>
