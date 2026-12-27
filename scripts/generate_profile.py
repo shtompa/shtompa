@@ -59,6 +59,7 @@ def fetch_github_data(username: str, token: str) -> dict:
     query($login: String!) {
       user(login: $login) {
         name
+        avatarUrl(size: 256)
         followers { totalCount }
         repositories(
           ownerAffiliations: OWNER,
@@ -207,17 +208,46 @@ def compute_languages(user: dict) -> list[tuple[str, float, str]]:
     return [(name, round(size * 100.0 / grand, 1), colors[name]) for name, size in ordered]
 
 
-def avatar_data_uri() -> str:
-    for fname, mime in [("avatar.png", "image/png"), ("avatar.jpg", "image/jpeg")]:
+def detect_image_mime(data: bytes) -> str:
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+        return "image/webp"
+    return "image/png"
+
+
+def avatar_data_uri(user: dict | None = None) -> str:
+    """Fetch the user's live GitHub avatar and cache it locally for header.svg."""
+    avatar_url = (user or {}).get("avatarUrl") or f"https://github.com/{USERNAME}.png?size=256"
+    try:
+        req = urllib.request.Request(
+            avatar_url,
+            headers={"User-Agent": f"{USERNAME}-profile-generator"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = resp.read()
+        if raw:
+            mime = detect_image_mime(raw)
+            (ASSETS / "avatar.png").write_bytes(raw)
+            b64 = base64.b64encode(raw).decode("ascii")
+            return f"data:{mime};base64,{b64}"
+    except (urllib.error.URLError, TimeoutError) as exc:
+        print(f"[warn] Live avatar fetch failed ({exc}), using cached file...", file=sys.stderr)
+
+    for fname in ("avatar.png", "avatar.jpg"):
         path = ASSETS / fname
         if path.exists():
-            b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+            raw = path.read_bytes()
+            mime = detect_image_mime(raw)
+            b64 = base64.b64encode(raw).decode("ascii")
             return f"data:{mime};base64,{b64}"
-    return "https://avatars.githubusercontent.com/u/32323419?v=4&amp;s=256"
+    return f"https://github.com/{USERNAME}.png?size=256"
 
 
-def build_header() -> str:
-    av = avatar_data_uri()
+def build_header(user: dict | None = None) -> str:
+    av = avatar_data_uri(user)
     taglines = [
         "Mobile &amp; Full-Stack Software Developer",
         "Android  •  Kotlin  •  Compose Multiplatform",
@@ -791,7 +821,7 @@ def main() -> None:
     user = fetch_github_data(USERNAME, TOKEN)
 
     outputs = {
-        "header.svg": build_header(),
+        "header.svg": build_header(user),
         "about.svg": build_about(),
         "stack.svg": build_stack(),
         "stats.svg": build_stats(user),
