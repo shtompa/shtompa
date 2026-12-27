@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 174" width="486" height="174" role="img" aria-label="chime-kit-android repository card">
+<defs>
+  <radialGradient id="pcGlow1" cx="8%" cy="0%" r="85%">
+    <stop offset="0" stop-color="#c084fc" stop-opacity="0.14"/>
+    <stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="pcClip1"><rect width="486" height="174" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#pcClip1)">
+  <rect width="486" height="174" fill="#0f172a"/>
+  <rect width="486" height="174" fill="url(#pcGlow1)"/>
+  <rect x="24" y="0" width="72" height="3.5" rx="1.75" fill="#c084fc"/>
+  <text x="24" y="36" fill="#f1f5f9" font-size="21" font-weight="800" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">chime-kit-android</text>
+  <text x="464" y="35" text-anchor="end" fill="#c084fc" font-size="12" font-weight="700" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">View →</text>
+  <rect x="24.0" y="48" width="64.8" height="20" rx="10" fill="#A97BFF" fill-opacity="0.14" stroke="#A97BFF" stroke-opacity="0.5" stroke-width="1"/><circle cx="34.0" cy="58" r="3.6" fill="#A97BFF"/><text x="42.0" y="62" fill="#e2e8f0" font-size="10.5" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">Kotlin</text>
+  <text x="24" y="88" fill="#94a3b8" font-size="13" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">Modular, production-ready Android library wrapping Amazon</text><text x="24" y="108" fill="#94a3b8" font-size="13" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">Chime SDK 0.25.4 with foreground service, permissions…</text>
+  <rect x="24.0" y="132" width="121.6" height="22" rx="6" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.42" stroke-width="1"/><text x="84.8" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">amazon-chime-sdk</text><rect x="151.6" y="132" width="62.2" height="22" rx="6" fill="#c084fc" fill-opacity="0.12" stroke="#c084fc" stroke-opacity="0.42" stroke-width="1"/><text x="182.7" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">android</text>
+  <text x="464" y="147" text-anchor="end" fill="#94a3b8" font-size="11.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">★ 0  ·  ⑂ 0  ·  2026-12-27</text>
+</g>
+<rect x="0.75" y="0.75" width="484.5" height="172.5" rx="15.25" fill="none" stroke="#c084fc" stroke-opacity="0.42" stroke-width="1.4"/>
+</svg>

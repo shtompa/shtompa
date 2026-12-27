@@ -426,149 +426,141 @@ def build_stack() -> str:
 </svg>'''
 
 
-def build_projects_svg(user: dict) -> str:
-    """Render a dynamic 2-column dark glassmorphic grid of ALL public repos."""
-    repos = showcase_repos(user)
+def safe_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9_-]+", "-", name.lower()).strip("-") or "repo"
+
+
+def build_project_card_svg(repo: dict, idx: int) -> str:
+    """Render a single clickable 486×174 dark glassmorphic project card SVG.
+
+    Displays all repo languages (up to 4) with colored dots, wrapped description,
+    non-overlapping topic pills, and stars/forks/updated date.
+    """
     accents = [CYAN, VIOLET, EMERALD, INDIGO]
+    accent = accents[idx % len(accents)]
+    w, h = 486, 174
 
-    cols = 2
-    card_w = 454
-    card_h = 148
-    gap_x = 18
-    gap_y = 18
-    rows = max(1, (len(repos) + cols - 1) // cols)
-    total_h = 62 + rows * card_h + (rows - 1) * gap_y + 28
+    name = repo.get("name", "")
+    desc_raw = (repo.get("description") or "Open-source project by @shtompa.").strip()
+    lines = textwrap.wrap(desc_raw, width=58)[:2]
+    if len(textwrap.wrap(desc_raw, width=58)) > 2:
+        lines[-1] = lines[-1].rstrip("., ") + "…"
 
-    cards = []
-    for idx, repo in enumerate(repos):
-        r_idx = idx // cols
-        c_idx = idx % cols
-        # If odd count and last card, stretch full width for symmetry
-        is_solo_last = (len(repos) % 2 == 1 and idx == len(repos) - 1)
-        w = (card_w * 2 + gap_x) if is_solo_last else card_w
-        x = 37 + (0 if is_solo_last else c_idx * (card_w + gap_x))
-        y = 58 + r_idx * (card_h + gap_y)
-        accent = accents[idx % len(accents)]
+    desc_els = "".join(
+        f'<text x="24" y="{88 + li * 20}" fill="{MUTED}" font-size="13" '
+        f'font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(line)}</text>'
+        for li, line in enumerate(lines)
+    )
 
-        name = repo.get("name", "")
-        lang = (repo.get("primaryLanguage") or {}).get("name") or "Code"
-        lang_color = (repo.get("primaryLanguage") or {}).get("color") or accent
-        desc_raw = (repo.get("description") or "Open-source project by @shtompa.").strip()
-        wrap_width = 112 if is_solo_last else 58
-        lines = textwrap.wrap(desc_raw, width=wrap_width)[:2]
-        if len(textwrap.wrap(desc_raw, width=wrap_width)) > 2:
-            lines[-1] = lines[-1].rstrip("., ") + "…"
-        stars = repo.get("stargazerCount", 0)
-        forks = repo.get("forkCount", 0)
-        updated = (repo.get("updatedAt") or "")[:10]
+    # All languages (up to 4) rendered neatly as colored dot chips on the right side of the header row
+    lang_edges = (repo.get("languages") or {}).get("edges", [])
+    if lang_edges:
+        langs = [(e["node"]["name"], e["node"].get("color") or accent) for e in lang_edges[:4]]
+    else:
+        p = repo.get("primaryLanguage") or {}
+        langs = [(p.get("name") or "Code", p.get("color") or accent)]
 
-        desc_els = "".join(
-            f'<text x="{x+22}" y="{y+70+li*20}" fill="{MUTED}" font-size="13" '
-            f'font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(line)}</text>'
-            for li, line in enumerate(lines)
+    lang_x = 24
+    lang_els = []
+    for lname, lcolor in langs:
+        lw = max(54, len(lname) * 6.8 + 24)
+        lang_els.append(
+            f'<rect x="{lang_x:.1f}" y="48" width="{lw:.1f}" height="20" rx="10" '
+            f'fill="{lcolor}" fill-opacity="0.14" stroke="{lcolor}" stroke-opacity="0.5" stroke-width="1"/>'
+            f'<circle cx="{lang_x + 10:.1f}" cy="58" r="3.6" fill="{lcolor}"/>'
+            f'<text x="{lang_x + 18:.1f}" y="62" fill="#e2e8f0" font-size="10.5" font-weight="600" '
+            f'font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(lname)}</text>'
         )
+        lang_x += lw + 7
 
-        topics = [n["topic"]["name"] for n in (repo.get("repositoryTopics") or {}).get("nodes", [])][:3]
-        tx = x + 22
-        topic_els = []
-        for t in topics:
-            tw = max(46, len(t) * 6.8 + 16)
-            topic_els.append(
-                f'<rect x="{tx:.1f}" y="{y+108}" width="{tw:.1f}" height="22" rx="6" '
-                f'fill="{accent}" fill-opacity="0.12" stroke="{accent}" stroke-opacity="0.4" stroke-width="1"/>'
-                f'<text x="{tx+tw/2:.1f}" y="{y+123}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" '
-                f'font-weight="600" font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(t)}</text>'
-            )
-            tx += tw + 6
+    stars = repo.get("stargazerCount", 0)
+    forks = repo.get("forkCount", 0)
+    updated = (repo.get("updatedAt") or "")[:10]
+    meta_text = f"★ {stars}  ·  ⑂ {forks}  ·  {updated}"
+    # Reserve generous right-hand space so topic pills never collide with meta_text
+    meta_reserve_x = w - 168
 
-        cards.append(f'''
-  <rect x="{x}" y="{y}" width="{w}" height="{card_h}" rx="16" fill="#0f172a" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.36" stroke-width="1.2"/>
-  <rect x="{x+22}" y="{y}" width="64" height="3" rx="1.5" fill="{accent}"/>
-  <text x="{x+22}" y="{y+36}" fill="{TEXT}" font-size="20" font-weight="800" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{esc(name)}</text>
-  <circle cx="{x+w-108}" cy="{y+30}" r="5" fill="{lang_color}"/>
-  <text x="{x+w-97}" y="{y+34}" fill="#e2e8f0" font-size="12" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{esc(lang)}</text>
+    topics = [n["topic"]["name"] for n in (repo.get("repositoryTopics") or {}).get("nodes", [])][:4]
+    tx = 24.0
+    topic_els = []
+    for t in topics:
+        tw = max(44, len(t) * 6.6 + 16)
+        if tx + tw > meta_reserve_x:
+            break
+        topic_els.append(
+            f'<rect x="{tx:.1f}" y="132" width="{tw:.1f}" height="22" rx="6" '
+            f'fill="{accent}" fill-opacity="0.12" stroke="{accent}" stroke-opacity="0.42" stroke-width="1"/>'
+            f'<text x="{tx + tw / 2:.1f}" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.5" '
+            f'font-weight="600" font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif">{esc(t)}</text>'
+        )
+        tx += tw + 6
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(name)} repository card">
+<defs>
+  <radialGradient id="pcGlow{idx}" cx="8%" cy="0%" r="85%">
+    <stop offset="0" stop-color="{accent}" stop-opacity="0.14"/>
+    <stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="pcClip{idx}"><rect width="{w}" height="{h}" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#pcClip{idx})">
+  <rect width="{w}" height="{h}" fill="#0f172a"/>
+  <rect width="{w}" height="{h}" fill="url(#pcGlow{idx})"/>
+  <rect x="24" y="0" width="72" height="3.5" rx="1.75" fill="{accent}"/>
+  <text x="24" y="36" fill="{TEXT}" font-size="21" font-weight="800" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{esc(name)}</text>
+  <text x="{w - 22}" y="35" text-anchor="end" fill="{accent}" font-size="12" font-weight="700" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">View →</text>
+  {"".join(lang_els)}
   {desc_els}
   {"".join(topic_els)}
-  <text x="{x+w-22}" y="{y+123}" text-anchor="end" fill="{MUTED}" font-size="11.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">★ {stars}  ·  ⑂ {forks}  ·  {updated}</text>''')
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {total_h}" width="1000" height="{total_h}" role="img" aria-label="Dynamic Public Projects Showcase">
-<defs>
-  <linearGradient id="prBorder" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="{CYAN}" stop-opacity="0.58"/>
-    <stop offset="0.5" stop-color="{INDIGO}" stop-opacity="0.45"/>
-    <stop offset="1" stop-color="{EMERALD}" stop-opacity="0.58"/>
-  </linearGradient>
-  <clipPath id="prClip"><rect width="1000" height="{total_h}" rx="22"/></clipPath>
-</defs>
-<g clip-path="url(#prClip)">
-  <rect width="1000" height="{total_h}" fill="{BG}"/>
-  <text x="38" y="36" fill="{CYAN}" font-size="12" font-weight="700" letter-spacing="2.4" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">OPEN-SOURCE PROJECTS</text>
-  <text x="962" y="36" text-anchor="end" fill="{MUTED}" font-size="12" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{len(repos)} public repositories · auto-synced</text>
-  {"".join(cards)}
+  <text x="{w - 22}" y="147" text-anchor="end" fill="{MUTED}" font-size="11.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">{meta_text}</text>
 </g>
-<rect x="1" y="1" width="998" height="{total_h-2}" rx="21" fill="none" stroke="url(#prBorder)" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="15.25" fill="none" stroke="{accent}" stroke-opacity="0.42" stroke-width="1.4"/>
 </svg>'''
 
 
-def badge_color(hex_color: str | None) -> str:
-    """Return a clean 6-char hex without '#' for shields.io."""
-    c = (hex_color or CYAN).lstrip("#")
-    return c if len(c) == 6 else "38bdf8"
-
-
-def build_projects_markdown(user: dict) -> str:
-    """Build clickable 2-column HTML table for README.md from live public repos."""
+def write_project_cards(user: dict) -> list[tuple[dict, str]]:
+    """Write individual SVG cards for all public non-fork repos and prune stale ones."""
     repos = showcase_repos(user)
-    rows_html = []
-    for i in range(0, len(repos), 2):
-        pair = repos[i : i + 2]
-        cells = []
-        for repo in pair:
+    keep = set()
+    result = []
+    for idx, repo in enumerate(repos):
+        fname = f"project-{safe_slug(repo.get('name', ''))}.svg"
+        keep.add(fname)
+        svg = build_project_card_svg(repo, idx)
+        path = ASSETS / fname
+        path.write_text(svg, encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)} ({len(svg):,} bytes)")
+        result.append((repo, fname))
+
+    for existing in ASSETS.glob("project-*.svg"):
+        if existing.name not in keep:
+            existing.unlink()
+            print(f"removed stale {existing.relative_to(ROOT)}")
+
+    return result
+
+
+def build_projects_markdown(cards: list[tuple[dict, str]]) -> str:
+    """Render borderless 2-column grid of clickable glassmorphic SVG cards."""
+    rows = []
+    for i in range(0, len(cards), 2):
+        pair = cards[i : i + 2]
+        links = []
+        for repo, fname in pair:
             name = esc(repo.get("name", ""))
             url = esc(repo.get("url", ""))
-            lang_edges = (repo.get("languages") or {}).get("edges", [])
-            if lang_edges:
-                lang_badges = []
-                for edge in lang_edges[:4]:
-                    lname = edge["node"]["name"]
-                    lcolor = badge_color(edge["node"].get("color"))
-                    lenc = urllib.parse.quote(lname.replace("-", "--"))
-                    lang_badges.append(
-                        f'        <img src="https://img.shields.io/badge/{lenc}-{lcolor}?style=flat-square" alt="{esc(lname)}" />'
-                    )
-            else:
-                lname = (repo.get("primaryLanguage") or {}).get("name") or "Code"
-                lcolor = badge_color((repo.get("primaryLanguage") or {}).get("color"))
-                lenc = urllib.parse.quote(lname.replace("-", "--"))
-                lang_badges = [
-                    f'        <img src="https://img.shields.io/badge/{lenc}-{lcolor}?style=flat-square" alt="{esc(lname)}" />'
-                ]
-            desc = esc((repo.get("description") or "Open-source project.").strip())
-            stars = repo.get("stargazerCount", 0)
-            colspan = ' colspan="2"' if len(pair) == 1 else ''
-            width = ' width="100%"' if len(pair) == 1 else ' width="50%"'
-            badges_str = "\n".join(lang_badges)
-            cells.append(
-                f'    <td{width}{colspan} valign="top">\n'
-                f'      <h3><a href="{url}">{name}</a></h3>\n'
-                f'      <p>{desc}</p>\n'
-                f'      <p>\n'
-                f'{badges_str}\n'
-                f'        <img src="https://img.shields.io/badge/Stars-{stars}-38bdf8?style=flat-square&labelColor=1e293b" alt="{stars} stars" />\n'
-                f'      </p>\n'
-                f'      <a href="{url}"><strong>View Repository →</strong></a>\n'
-                f'    </td>'
-            )
-        rows_html.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
-    return "<table>\n" + "\n".join(rows_html) + "\n</table>"
+            w = "49%" if len(pair) == 2 else "49%"
+            links.append(f'  <a href="{url}"><img src="assets/{fname}" width="{w}" alt="{name}" /></a>')
+        rows.append('<p align="center">\n' + "&nbsp;\n".join(links) + '\n</p>')
+    return "\n".join(rows)
 
 
-def update_readme_projects(user: dict) -> None:
+def update_readme_projects(cards: list[tuple[dict, str]]) -> None:
     if not README.exists():
         return
     content = README.read_text(encoding="utf-8")
     pattern = re.compile(r"<!-- PROJECTS:START -->.*?<!-- PROJECTS:END -->", re.DOTALL)
-    replacement = "<!-- PROJECTS:START -->\n" + build_projects_markdown(user) + "\n<!-- PROJECTS:END -->"
+    replacement = "<!-- PROJECTS:START -->\n" + build_projects_markdown(cards) + "\n<!-- PROJECTS:END -->"
     if pattern.search(content):
         updated = pattern.sub(replacement, content)
         if updated != content:
@@ -683,9 +675,12 @@ def build_contrib3d(user: dict) -> str:
         default=1,
     ) or 1
 
-    dx, dy = 8.4, 4.2
-    ox, oy = 500 - 22.5 * dx, 148
-    bars = []
+    dx, dy = 10.6, 4.8
+    num_weeks = len(weeks)
+    # Compute exact bounding box of all 3D bar vertices so we center dead-on
+    raw_bars = []
+    min_x, max_x = float("inf"), float("-inf")
+    min_y, max_y = float("inf"), float("-inf")
 
     for wi, week in enumerate(weeks):
         days = week.get("contributionDays", [])
@@ -697,25 +692,49 @@ def build_contrib3d(user: dict) -> str:
             left_c = shade_hex(base_color, 0.78) if cnt > 0 else "#182234"
             right_c = shade_hex(base_color, 0.56) if cnt > 0 else "#111927"
 
-            h = 4.0 if cnt == 0 else min(84.0, 10.0 + (cnt / max_count) ** 0.72 * 74.0)
+            h = 4.0 if cnt == 0 else min(82.0, 10.0 + (cnt / max_count) ** 0.72 * 72.0)
 
-            cx = ox + (wi - di) * dx + 260
-            cy = oy + (wi + di) * dy - 75
+            cx = (wi - di) * dx
+            cy = (wi + di) * dy
 
             t0 = (cx, cy - h)
             t1 = (cx + dx * 0.88, cy + dy * 0.88 - h)
             t2 = (cx, cy + dy * 1.76 - h)
             t3 = (cx - dx * 0.88, cy + dy * 0.88 - h)
-
             b1 = (t1[0], t1[1] + h)
             b2 = (t2[0], t2[1] + h)
             b3 = (t3[0], t3[1] + h)
 
-            bars.append(
-                f'<polygon points="{t0[0]:.1f},{t0[1]:.1f} {t1[0]:.1f},{t1[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {t3[0]:.1f},{t3[1]:.1f}" fill="{top_c}"/>'
-                f'<polygon points="{t3[0]:.1f},{t3[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {b2[0]:.1f},{b2[1]:.1f} {b3[0]:.1f},{b3[1]:.1f}" fill="{left_c}"/>'
-                f'<polygon points="{t2[0]:.1f},{t2[1]:.1f} {t1[0]:.1f},{t1[1]:.1f} {b1[0]:.1f},{b1[1]:.1f} {b2[0]:.1f},{b2[1]:.1f}" fill="{right_c}"/>'
-            )
+            for px, py in (t0, t1, t2, t3, b1, b2, b3):
+                if px < min_x:
+                    min_x = px
+                if px > max_x:
+                    max_x = px
+                if py < min_y:
+                    min_y = py
+                if py > max_y:
+                    max_y = py
+
+            raw_bars.append((t0, t1, t2, t3, b1, b2, b3, top_c, left_c, right_c))
+
+    # Scale uniformly if wider than 880px or taller than 290px, then center at (500, 222)
+    raw_w = max_x - min_x or 1.0
+    raw_h = max_y - min_y or 1.0
+    scale = min(880.0 / raw_w, 290.0 / raw_h, 1.35)
+    mid_x = (min_x + max_x) / 2.0
+    mid_y = (min_y + max_y) / 2.0
+    shift_x = 500.0 - mid_x * scale
+    shift_y = 222.0 - mid_y * scale
+
+    bars = []
+    for t0, t1, t2, t3, b1, b2, b3, top_c, left_c, right_c in raw_bars:
+        def tr(pt):
+            return f"{pt[0] * scale + shift_x:.1f},{pt[1] * scale + shift_y:.1f}"
+        bars.append(
+            f'<polygon points="{tr(t0)} {tr(t1)} {tr(t2)} {tr(t3)}" fill="{top_c}"/>'
+            f'<polygon points="{tr(t3)} {tr(t2)} {tr(b2)} {tr(b3)}" fill="{left_c}"/>'
+            f'<polygon points="{tr(t2)} {tr(t1)} {tr(b1)} {tr(b2)}" fill="{right_c}"/>'
+        )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" width="1000" height="410" role="img" aria-label="3D Contribution View for {USERNAME}">
 <defs>
@@ -775,7 +794,6 @@ def main() -> None:
         "header.svg": build_header(),
         "about.svg": build_about(),
         "stack.svg": build_stack(),
-        "projects.svg": build_projects_svg(user),
         "stats.svg": build_stats(user),
         "contrib3d.svg": build_contrib3d(user),
         "footer.svg": build_footer(),
@@ -785,7 +803,8 @@ def main() -> None:
         path.write_text(svg, encoding="utf-8")
         print(f"wrote {path.relative_to(ROOT)} ({len(svg):,} bytes)")
 
-    update_readme_projects(user)
+    cards = write_project_cards(user)
+    update_readme_projects(cards)
 
 
 if __name__ == "__main__":

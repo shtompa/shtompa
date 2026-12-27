@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 174" width="486" height="174" role="img" aria-label="FireGlass repository card">
+<defs>
+  <radialGradient id="pcGlow3" cx="8%" cy="0%" r="85%">
+    <stop offset="0" stop-color="#818cf8" stop-opacity="0.14"/>
+    <stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="pcClip3"><rect width="486" height="174" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#pcClip3)">
+  <rect width="486" height="174" fill="#0f172a"/>
+  <rect width="486" height="174" fill="url(#pcGlow3)"/>
+  <rect x="24" y="0" width="72" height="3.5" rx="1.75" fill="#818cf8"/>
+  <text x="24" y="36" fill="#f1f5f9" font-size="21" font-weight="800" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">FireGlass</text>
+  <text x="464" y="35" text-anchor="end" fill="#818cf8" font-size="12" font-weight="700" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">View →</text>
+  <rect x="24.0" y="48" width="54.0" height="20" rx="10" fill="#b07219" fill-opacity="0.14" stroke="#b07219" stroke-opacity="0.5" stroke-width="1"/><circle cx="34.0" cy="58" r="3.6" fill="#b07219"/><text x="42.0" y="62" fill="#e2e8f0" font-size="10.5" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">Java</text><rect x="85.0" y="48" width="58.0" height="20" rx="10" fill="#89e051" fill-opacity="0.14" stroke="#89e051" stroke-opacity="0.5" stroke-width="1"/><circle cx="95.0" cy="58" r="3.6" fill="#89e051"/><text x="103.0" y="62" fill="#e2e8f0" font-size="10.5" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">Shell</text>
+  <text x="24" y="88" fill="#94a3b8" font-size="13" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">An ultra-fast, glassmorphic, Apple TV-inspired custom</text><text x="24" y="108" fill="#94a3b8" font-size="13" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">launcher for Amazon Fire TV Stick. Ad-free, locked 60 FPS…</text>
+  <rect x="24.0" y="132" width="88.6" height="22" rx="6" fill="#818cf8" fill-opacity="0.12" stroke="#818cf8" stroke-opacity="0.42" stroke-width="1"/><text x="68.3" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">60fps-patch</text><rect x="118.6" y="132" width="62.2" height="22" rx="6" fill="#818cf8" fill-opacity="0.12" stroke="#818cf8" stroke-opacity="0.42" stroke-width="1"/><text x="149.7" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">ad-free</text><rect x="186.8" y="132" width="62.2" height="22" rx="6" fill="#818cf8" fill-opacity="0.12" stroke="#818cf8" stroke-opacity="0.42" stroke-width="1"/><text x="217.9" y="147" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">android</text>
+  <text x="464" y="147" text-anchor="end" fill="#94a3b8" font-size="11.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">★ 0  ·  ⑂ 0  ·  2026-11-28</text>
+</g>
+<rect x="0.75" y="0.75" width="484.5" height="172.5" rx="15.25" fill="none" stroke="#818cf8" stroke-opacity="0.42" stroke-width="1.4"/>
+</svg>
