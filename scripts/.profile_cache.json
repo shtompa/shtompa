@@ -55,17 +55,24 @@
         "languages": {
           "edges": [
             {
-              "size": 31960,
+              "size": 43897,
               "node": {
                 "name": "Python",
                 "color": "#3572A5"
               }
             },
             {
-              "size": 3176,
+              "size": 4134,
               "node": {
                 "name": "Shell",
                 "color": "#89e051"
+              }
+            },
+            {
+              "size": 2528,
+              "node": {
+                "name": "PowerShell",
+                "color": "#012456"
               }
             }
           ]
@@ -223,7 +230,7 @@
         "languages": {
           "edges": [
             {
-              "size": 38393,
+              "size": 38688,
               "node": {
                 "name": "Python",
                 "color": "#3572A5"
@@ -370,12 +377,12 @@
     ]
   },
   "contributionsCollection": {
-    "totalCommitContributions": 49,
+    "totalCommitContributions": 51,
     "totalPullRequestContributions": 10,
     "totalIssueContributions": 0,
     "restrictedContributionsCount": 46,
     "contributionCalendar": {
-      "totalContributions": 111,
+      "totalContributions": 113,
       "weeks": [
         {
           "contributionDays": [
@@ -2244,8 +2251,8 @@
             },
             {
               "date": "2026-11-28",
-              "contributionCount": 0,
-              "contributionLevel": "NONE"
+              "contributionCount": 2,
+              "contributionLevel": "FIRST_QUARTILE"
             }
           ]
         },
@@ -2253,7 +2260,7 @@
           "contributionDays": [
             {
               "date": "2026-11-29",
-              "contributionCount": 47,
+              "contributionCount": 45,
               "contributionLevel": "FOURTH_QUARTILE"
             },
             {
@@ -2409,12 +2416,12 @@
           "contributionDays": [
             {
               "date": "2026-12-27",
-              "contributionCount": 30,
+              "contributionCount": 31,
               "contributionLevel": "FOURTH_QUARTILE"
             },
             {
               "date": "2026-12-28",
-              "contributionCount": 9,
+              "contributionCount": 10,
               "contributionLevel": "FOURTH_QUARTILE"
             }
           ]
