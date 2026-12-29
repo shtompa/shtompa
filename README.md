@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header-c218b92d.svg" width="100%" alt="Akhil Sharma — Software Developer" />
+<img src="assets/header-ba7eb731.svg" width="100%" alt="Akhil Sharma — Software Developer" />
 
 <br/>
 
@@ -48,13 +48,13 @@
 
 ### 📡 Live Stats
 
-<img src="assets/stats-c2a69426.svg" width="100%" alt="Live GitHub Stats: contributions, repositories, stars, followers, streak and top languages" />
+<img src="assets/stats-e03b13e3.svg" width="100%" alt="Live GitHub Stats: contributions, repositories, stars, followers, streak and top languages" />
 
 <br/><br/>
 
 ### 🌐 3D Contribution View
 
-<img src="assets/contributions-3d-371f894b.svg" width="100%" alt="3D contribution view for the last year" />
+<img src="assets/contributions-3d-44801bd5.svg" width="100%" alt="3D contribution view for the last year" />
 
 <br/><br/>
 
