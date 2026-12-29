@@ -48,22 +48,22 @@
 
 ### 📡 Live Stats
 
-<img src="assets/stats-a6cf6809.svg" width="100%" alt="Live GitHub Stats: contributions, repositories, stars, followers, streak and top languages" />
+<img src="assets/stats-a59314ca.svg" width="100%" alt="Live GitHub Stats: contributions, repositories, stars, followers, streak and top languages" />
 
 <br/><br/>
 
 ### 🌐 3D Contribution View
 
-<img src="assets/contributions-3d-46e6101d.svg" width="100%" alt="3D contribution view for the last year" />
+<img src="assets/contributions-3d-eefbb53f.svg" width="100%" alt="3D contribution view for the last year" />
 
 <br/><br/>
 
 ### 🐍 Contribution Snake
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shtompa/shtompa/output/github-contribution-grid-snake-dark.svg?v=4b498b4b" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shtompa/shtompa/output/github-contribution-grid-snake.svg?v=e18bc880" />
-  <img alt="GitHub contribution snake animation" src="https://raw.githubusercontent.com/shtompa/shtompa/output/github-contribution-grid-snake-dark.svg?v=4b498b4b" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shtompa/shtompa/output/github-contribution-grid-snake-dark.svg?v=34eb4b27" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shtompa/shtompa/output/github-contribution-grid-snake.svg?v=ac08a02a" />
+  <img alt="GitHub contribution snake animation" src="https://raw.githubusercontent.com/shtompa/shtompa/output/github-contribution-grid-snake-dark.svg?v=34eb4b27" width="100%" />
 </picture>
 
 </div>
