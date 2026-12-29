@@ -48,7 +48,7 @@
 
 ### 📡 Live Stats
 
-<img src="assets/stats-6a77123a.svg" width="100%" alt="Live GitHub Stats: contributions, repositories, stars, followers, streak and top languages" />
+<img src="assets/stats-f023e8e2.svg" width="100%" alt="Live GitHub Stats: contributions, repositories, stars, followers, streak and top languages" />
 
 <br/><br/>
 
