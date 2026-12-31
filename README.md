@@ -48,13 +48,13 @@
 
 ### 📡 Live Stats
 
-<img src="assets/stats-9004ade3.svg" width="100%" alt="Live GitHub Stats: contributions, repositories, stars, followers, streak and top languages" />
+<img src="assets/stats-c5feb672.svg" width="100%" alt="Live GitHub Stats: contributions, repositories, stars, followers, streak and top languages" />
 
 <br/><br/>
 
 ### 🌐 3D Contribution View
 
-<img src="assets/contributions-3d-98c27a88.svg" width="100%" alt="3D contribution view for the last year" />
+<img src="assets/contributions-3d-c0579710.svg" width="100%" alt="3D contribution view for the last year" />
 
 <br/><br/>
 
